@@ -1,5 +1,7 @@
 // Builds report.js from the AdsInc report template (mau-bao-cao-truc-quan.html).
-// Usage: node build.js <path to mau-bao-cao-truc-quan.html>
+// Usage: node build.js <path to mau-bao-cao-truc-quan.html> [<output path for the data sample>]
+// The optional second path receives the template's key notes and sample R only (no UI code),
+// which is all a report writer needs to read before filling window.R.
 const fs = require('fs');
 const src = fs.readFileSync(process.argv[2], 'utf8').replace(/\r\n/g, '\n');
 const css = src.match(/<style>\n?([\s\S]*?)<\/style>/)[1];
@@ -30,3 +32,13 @@ ${code}
 `;
 fs.writeFileSync(__dirname + '/report.js', out);
 console.log('report.js', out.length, 'bytes');
+if (process.argv[3]) {
+  const notes = src.match(/^<!--([\s\S]*?)-->/)[1].trim();
+  const sample = script.slice(0, start).replace(/^const R =/, 'window.R =');
+  const doc = '/* Mẫu dữ liệu báo cáo AdsInc: chỉ ghi chú khóa và đối tượng R mẫu, không có mã vẽ.\n' +
+    ' * Sinh từ mau-bao-cao-truc-quan.html bằng adsinc-widgets/build.js; không sửa tay.\n' +
+    ' * Dùng: <script>window.R = {...}</script><script src="https://cdn.jsdelivr.net/gh/naquan2/adsinc-widgets@1/report.js"></script>\n\n' +
+    notes.replace(/\*\//g, '* /') + '\n*/\n' + sample + '\n';
+  fs.writeFileSync(process.argv[3], doc.replace(/\n/g, '\r\n'));
+  console.log('sample', doc.length, 'bytes');
+}
