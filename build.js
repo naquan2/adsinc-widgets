@@ -5,7 +5,8 @@
 const fs = require('fs');
 const src = fs.readFileSync(process.argv[2], 'utf8').replace(/\r\n/g, '\n');
 const css = src.match(/<style>\n?([\s\S]*?)<\/style>/)[1];
-const script = src.match(/<script>\n?([\s\S]*?)<\/script>\s*$/)[1];
+// The last <script> block is the widget (the header comment may mention <script> tags).
+const script = src.slice(src.lastIndexOf('<script>') + 8).replace(/^\n/, '').replace(/<\/script>\s*$/, '');
 const start = script.indexOf('\n(function () {');
 if (!/^const R = \{/.test(script) || start < 0) throw new Error('template layout changed: expected "const R = {...};" then "(function () {"');
 const code = script.slice(start + 1);
