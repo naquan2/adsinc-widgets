@@ -15,7 +15,12 @@
     var cs = document.currentScript;
     if (cs && cs.parentNode) cs.parentNode.insertBefore(d, cs); else document.body.appendChild(d);
   }
-  var R = window.R || window.ADSINC_REPORT || {};
+  // Some hosts (the Claude.ai widget) run this file before the inline <script> that sets window.R, so wait for the data.
+  var tries = 0;
+  (function start() {
+    var R = window.ADSINC_REPORT || window.R;
+    if ((!R || typeof R !== "object" || !Object.keys(R).length) && tries++ < 100) return setTimeout(start, 50);
+    R = R || {};
 (function () {
   const C = { good: "var(--good)", warn: "var(--warn)", bad: "var(--bad)", spend: "var(--spend)" };
   const PAL = ["#5b6b85", "#0f8a7a", "#d97706", "#6366f1", "#db2777", "#0891b2", "#65a30d"];
@@ -507,4 +512,5 @@
   }
 })();
 
+  })();
 })();

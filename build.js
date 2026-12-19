@@ -27,8 +27,14 @@ const out = `/* AdsInc report widget. Built from the AdsInc report template; UI 
     var cs = document.currentScript;
     if (cs && cs.parentNode) cs.parentNode.insertBefore(d, cs); else document.body.appendChild(d);
   }
-  var R = window.R || window.ADSINC_REPORT || {};
+  // Some hosts (the Claude.ai widget) run this file before the inline <script> that sets window.R, so wait for the data.
+  var tries = 0;
+  (function start() {
+    var R = window.ADSINC_REPORT || window.R;
+    if ((!R || typeof R !== "object" || !Object.keys(R).length) && tries++ < 100) return setTimeout(start, 50);
+    R = R || {};
 ${code}
+  })();
 })();
 `;
 fs.writeFileSync(__dirname + '/report.js', out);
