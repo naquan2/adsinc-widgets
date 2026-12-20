@@ -24,7 +24,7 @@
 (function () {
   const C = { good: "var(--good)", warn: "var(--warn)", bad: "var(--bad)", spend: "var(--spend)" };
   const PAL = ["#5b6b85", "#0f8a7a", "#d97706", "#6366f1", "#db2777", "#0891b2", "#65a30d"];
-  const nf = (v) => Number(v).toLocaleString("vi-VN", { maximumFractionDigits: 2 });
+  const nf = (v) => (typeof v === "string" && (v.trim() === "" || !isFinite(Number(v))) ? v : Number(v).toLocaleString("vi-VN", { maximumFractionDigits: 2 }));
   const money = (v) => nf(v) + " " + R.currency;
   const el = document.getElementById("rp");
   let h = "";
@@ -33,7 +33,7 @@
     ${R.summary ? `<div class="insight">${R.summary}</div>` : ""}`;
   if (R.verdict) h += `<div class="verdict ${R.verdict.tone || ""}"><div>${R.verdict.text}</div></div>`;
   if (R.kpis) h += `<div class="grid" style="margin-top:16px">` + R.kpis.map((k) => `<div class="card"><div class="sub">${k.label}</div>
-    <div class="big">${k.money ? money(k.value) : nf(k.value)}</div>${k.sub ? `<div class="sub">${k.sub}</div>` : ""}
+    <div class="big">${k.money && isFinite(Number(k.value)) ? money(k.value) : nf(k.value)}</div>${k.sub ? `<div class="sub">${k.sub}</div>` : ""}
     ${k.progress != null ? `<div class="prog"><div style="width:${Math.min(k.progress, 100)}%"></div></div>` : ""}
     ${k.delta ? `<div class="${k.good === true ? "up" : k.good === false ? "down" : k.trend === "up" ? "rise" : k.trend === "down" ? "fall" : "neutral"}" style="font-size:13px;margin-top:4px">${k.delta}</div>` : ""}</div>`).join("") + `</div>`;
   if (R.spend) {
