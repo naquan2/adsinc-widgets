@@ -1,4 +1,4 @@
-/* AdsInc report widget. Built from the AdsInc report template; UI code only, no report data.
+/* MyadsInc report widget. Built from the MyadsInc report template; UI code only, no report data.
  * Usage: <script>window.R = { ...report data... }</script>
  *        <script src="https://cdn.jsdelivr.net/gh/naquan2/adsinc-widgets@1/report.js"></script>
  */
@@ -119,7 +119,7 @@
       [["message", "Tin nhắn"], ["profile", "Truy cập trang cá nhân"], ["purchase", "Mua hàng"], ["traffic", "Lưu lượng"]].map(([k, l]) => `<option value="${k}"${k === c.goal ? " selected" : ""}>${l}</option>`).join("") + `</select></div>` +
       CES_PARTS.map(([k, l]) => slider("ces", k, `${l} <span class="src" data-w="${k}"></span>`, c[k], (v) => v + "/100")).join("") +
       `<div class="insight" data-r="weak"></div><button type="button" class="reset">Đặt lại điểm</button>
-      <div class="note">Điểm thành phần = min(100, 50 × thực tế ÷ mốc); chi phí đảo ngược (mốc ÷ thực tế). Trọng số đề xuất của AdsInc, không phải thuật toán của Meta.</div></div>`;
+      <div class="note">Điểm thành phần = min(100, 50 × thực tế ÷ mốc); chi phí đảo ngược (mốc ÷ thực tế). Trọng số đề xuất của MyadsInc, không phải thuật toán của Meta.</div></div>`;
   }
   if (R.aiscore) {
     const a = R.aiscore;
@@ -200,7 +200,7 @@
         <div style="position:absolute;top:5px;height:20px;border-radius:10px;background:rgba(37,99,235,.18);left:${x(lo)}%;width:${x(hi) - x(lo)}%"></div>
         <div style="position:absolute;top:6px;width:18px;height:18px;border-radius:50%;background:#2563eb;left:calc(${x(cost)}% - 9px)"></div></div>
         <div style="position:relative;height:22px"><span style="position:absolute;left:${x(lo)}%;transform:translateX(-50%);font-weight:600">${money(lo)}</span><span style="position:absolute;left:${x(hi)}%;transform:translateX(-50%);font-weight:600">${money(hi)}</span></div>
-        ${f.rangeNote ? `<div class="note">${esc0(f.rangeNote)}</div>` : ""}</div>`; })() : ""}${f.source ? `<div class="note">Nguồn: ${esc0(f.source)}. Tỷ lệ là ước tính của AdsInc, không phải EAR của Meta.</div>` : ""}</div></div>`;
+        ${f.rangeNote ? `<div class="note">${esc0(f.rangeNote)}</div>` : ""}</div>`; })() : ""}${f.source ? `<div class="note">Nguồn: ${esc0(f.source)}. Tỷ lệ là ước tính của MyadsInc, không phải EAR của Meta.</div>` : ""}</div></div>`;
   }
   if (R.whatif) {
     const w = R.whatif, rl = w.resultLabel || "kết quả", d = w.days || 7, cap = (t) => t[0].toUpperCase() + t.slice(1);
@@ -226,7 +226,7 @@
       (e.cpm ? `<div class="sub">Với CPM ${money(e.cpm)}: khoảng ${money(Math.round(e.cpm / (10 * rate)))}/${e.resultLabel || "kết quả"}</div>` : "") +
       `<table class="vs" style="margin-top:10px"><tr><th>Mô hình</th><th>Tỷ lệ</th><th>Trọng số</th><th style="text-align:left">Căn cứ</th></tr>` +
       e.parts.map((p) => `<tr><td>${esc0(p[0])}</td><td>${nf(p[1])}%</td><td>${nf(Math.round(p[2] / w * 100))}%</td><td style="text-align:left">${esc0(p[3] || "")}</td></tr>`).join("") +
-      `</table><div class="note">Tỷ lệ = Σ trọng số × tỷ lệ của từng mô hình. Là ước tính của AdsInc, không phải EAR nội bộ của Meta (Meta không công bố số này).</div></div>`;
+      `</table><div class="note">Tỷ lệ = Σ trọng số × tỷ lệ của từng mô hình. Là ước tính của MyadsInc, không phải EAR nội bộ của Meta (Meta không công bố số này).</div></div>`;
   }
   if (R.vs) {
     const f = (v, t) => t === "money" ? money(v) : t === "%" ? nf(v) + "%" : nf(v);
@@ -351,10 +351,10 @@
       <div class="note">Mục ít dữ liệu được kéo về tỷ lệ nền, mục nhiều dữ liệu giữ gần tỷ lệ quan sát. Hai mục có khoảng 90% chồng nhau thì chưa kết luận bên nào tốt hơn.</div></div>`;
   }
   if (R.priorities) h += `<h2>Ưu tiên hôm nay</h2><div class="card">` + R.priorities.map((p) => `<div style="padding:4px 0">${p}</div>`).join("") + `</div>`;
-  // Chân trang AdsInc: một dòng cuối "Báo cáo bởi <tích xanh lá> AdsInc · Meta Ads AI · Website" (không ghi liên hệ).
+  // Chân trang MyadsInc: một dòng cuối "Báo cáo bởi <tích xanh lá> MyadsInc · Meta Ads AI · Website" (không ghi liên hệ).
   const B = Object.assign({ url: "https://myadsinc.io.vn/" }, R.brand || {});
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  h += `<div class="brand"><span>Báo cáo bởi<svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin:0 4px" aria-label="AdsInc đã xác minh"><defs><linearGradient id="adsinc-seal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fc26a"/><stop offset="1" stop-color="#16a34a"/></linearGradient></defs><path d="M12.00 0.70L12.73 0.87L13.40 1.34L13.99 2.00L14.50 2.68L14.97 3.24L15.48 3.59L16.09 3.71L16.82 3.64L17.67 3.52L18.54 3.47L19.35 3.62L19.99 4.01L20.38 4.65L20.53 5.46L20.48 6.33L20.36 7.17L20.29 7.91L20.41 8.52L20.76 9.03L21.32 9.50L22.00 10.01L22.66 10.60L23.13 11.27L23.30 12.00L23.13 12.73L22.66 13.40L22.00 13.99L21.32 14.50L20.76 14.97L20.41 15.48L20.29 16.09L20.36 16.82L20.48 17.67L20.53 18.54L20.38 19.35L19.99 19.99L19.35 20.38L18.54 20.53L17.67 20.48L16.82 20.36L16.09 20.29L15.48 20.41L14.97 20.76L14.50 21.32L13.99 22.00L13.40 22.66L12.73 23.13L12.00 23.30L11.27 23.13L10.60 22.66L10.01 22.00L9.50 21.32L9.03 20.76L8.52 20.41L7.91 20.29L7.17 20.36L6.33 20.48L5.46 20.53L4.65 20.38L4.01 19.99L3.62 19.35L3.47 18.54L3.52 17.67L3.64 16.83L3.71 16.09L3.59 15.48L3.24 14.97L2.68 14.50L2.00 13.99L1.34 13.40L0.87 12.73L0.70 12.00L0.87 11.27L1.34 10.60L2.00 10.01L2.68 9.50L3.24 9.03L3.59 8.52L3.71 7.91L3.64 7.17L3.52 6.33L3.47 5.46L3.62 4.65L4.01 4.01L4.65 3.62L5.46 3.47L6.33 3.52L7.17 3.64L7.91 3.71L8.52 3.59L9.03 3.24L9.50 2.68L10.01 2.00L10.60 1.34L11.27 0.87Z" fill="url(#adsinc-seal)"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>AdsInc</b> · Meta Ads AI</span>
+  h += `<div class="brand"><span>Báo cáo bởi<svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin:0 4px" aria-label="MyadsInc đã xác minh"><defs><linearGradient id="adsinc-seal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fc26a"/><stop offset="1" stop-color="#16a34a"/></linearGradient></defs><path d="M12.00 0.70L12.73 0.87L13.40 1.34L13.99 2.00L14.50 2.68L14.97 3.24L15.48 3.59L16.09 3.71L16.82 3.64L17.67 3.52L18.54 3.47L19.35 3.62L19.99 4.01L20.38 4.65L20.53 5.46L20.48 6.33L20.36 7.17L20.29 7.91L20.41 8.52L20.76 9.03L21.32 9.50L22.00 10.01L22.66 10.60L23.13 11.27L23.30 12.00L23.13 12.73L22.66 13.40L22.00 13.99L21.32 14.50L20.76 14.97L20.41 15.48L20.29 16.09L20.36 16.82L20.48 17.67L20.53 18.54L20.38 19.35L19.99 19.99L19.35 20.38L18.54 20.53L17.67 20.48L16.82 20.36L16.09 20.29L15.48 20.41L14.97 20.76L14.50 21.32L13.99 22.00L13.40 22.66L12.73 23.13L12.00 23.30L11.27 23.13L10.60 22.66L10.01 22.00L9.50 21.32L9.03 20.76L8.52 20.41L7.91 20.29L7.17 20.36L6.33 20.48L5.46 20.53L4.65 20.38L4.01 19.99L3.62 19.35L3.47 18.54L3.52 17.67L3.64 16.83L3.71 16.09L3.59 15.48L3.24 14.97L2.68 14.50L2.00 13.99L1.34 13.40L0.87 12.73L0.70 12.00L0.87 11.27L1.34 10.60L2.00 10.01L2.68 9.50L3.24 9.03L3.59 8.52L3.71 7.91L3.64 7.17L3.52 6.33L3.47 5.46L3.62 4.65L4.01 4.01L4.65 3.62L5.46 3.47L6.33 3.52L7.17 3.64L7.91 3.71L8.52 3.59L9.03 3.24L9.50 2.68L10.01 2.00L10.60 1.34L11.27 0.87Z" fill="url(#adsinc-seal)"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MyadsInc</b> · Meta Ads AI</span>
     <a href="${esc(B.url)}" target="_blank" rel="noopener">Website</a></div>`;
   el.innerHTML = h;
   el.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => { const t = R.concepts.items[+b.dataset.copy].caption || ""; navigator.clipboard && navigator.clipboard.writeText(t); b.textContent = "Đã sao chép"; }));
